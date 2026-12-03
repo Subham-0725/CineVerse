@@ -2,6 +2,20 @@
 
 <p align="center"><strong>Discover films, web series, and anime. Save what you want to watch next.</strong></p>
 
+## About CineVerse
+
+CineVerse is a static entertainment discovery website. Browse curated collections of movies, web series, and anime, or use the Explore and Trending pages to find movies from The Movie Database (TMDB). Open a title page for a synopsis or trailer, and save titles to a personal Favourites list in your browser.
+
+### Technology stack
+
+| Technology | Role in CineVerse |
+| --- | --- |
+| **HTML5 and CSS3** | Page structure, layouts, styling, and video playback |
+| **Vanilla JavaScript** | Search, genre filters, movie cards, and favourite controls |
+| **TMDB API** | Movie discovery, search results, posters, ratings, and video listings |
+| **Swiper and Boxicons** | Browsable carousels and interface icons |
+| **Web Storage API** | Stores favourites and local TMDB configuration in the browser |
+
 <p align="center">
   <a href="#explore-cineverse">Explore CineVerse</a> ·
   <a href="#run-locally">Run locally</a> ·
@@ -14,8 +28,6 @@
 </p>
 
 ## Explore CineVerse
-
-Start with the curated carousels on the home page, open a title to read its synopsis or watch a trailer, and use the heart button to save it to Favourites. Explore and Trending draw on The Movie Database (TMDB) for live movie listings, search, and ratings.
 
 | Page | What you'll find |
 | --- | --- |
@@ -51,8 +63,6 @@ localStorage.setItem('cineverse.tmdbApiKey', 'YOUR_TMDB_API_KEY');
 The key and saved favourites are stored per browser and site origin. Use the same hostname and port each time to keep using your saved settings.
 
 ## Project layout
-
-CineVerse is a static site built with **HTML, CSS, and vanilla JavaScript**. Swiper powers the carousels, and Boxicons supplies the interface icons.
 
 | Path | Contents |
 | --- | --- |
