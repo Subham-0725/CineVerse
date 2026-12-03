@@ -1,0 +1,153 @@
+/* Basic Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #1e1e2a;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+}
+
+h1 {
+    text-align: center;
+    color: #ffffff;
+    margin: 20px 0;
+    font-size: 2rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    letter-spacing: 1px;
+}
+
+/* Favorites Container */
+#favorites-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    animation: fadeIn 1s ease-out;
+}
+
+/* Movie Box */
+.movie-box {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    width: 300px; 
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    border: 1px solid #e0e0e0;
+}
+
+.movie-box:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+}
+
+
+
+.movie-box img {
+    width: 100%;
+    height: 400px; 
+    object-fit: cover;
+    border-bottom: 1px solid #ddd;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.movie-box img:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+.movie-box .movie-title {
+    font-size: 20px; 
+    font-weight: 700;
+    margin: 15px 0;
+    color: #333;
+    text-transform: capitalize;
+}
+
+.movie-box button {
+    background-color: #ff4f4f;
+    border: none;
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 18px; 
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.movie-box button:hover {
+    background-color: #e60000;
+    transform: scale(1.1);
+}
+
+
+footer {
+    background-color: #343a52;
+    color: #f0f0f0;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+    border-top: 5px solid #6e7d95;
+}
+
+.footer-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.footer-links,
+.social-media {
+    margin: 10px 0;
+}
+
+.footer-links a,
+.social-media a {
+    color: #f0f0f0;
+    text-decoration: none;
+    margin: 0 15px;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover,
+.social-media a:hover {
+    color: #6e7d95;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .movie-box {
+        width: 45%; 
+    }
+}
+
+@media (max-width: 768px) {
+    .movie-box {
+        width: 90%; 
+        max-width: 350px; 
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem; 
+    }
+
+    .movie-box {
+        width: 100%;
+    }
+}
+
+/* Keyframes for animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}

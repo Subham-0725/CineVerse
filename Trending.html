@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+        * {
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --main-color: #ffb43a;
+            --hover-color: hsl(37, 94%, 57%);
+            --body-color: #1e1e2a;
+            --container-color: #2d2e37;
+            --text-color: #fcfeff;
+        }
+
+        body {
+            background: var(--body-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        li {
+            list-style: none;
+        }
+
+        img {
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: var(--main-color);
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .container {
+            max-width: 1070px;
+            margin: auto;
+            width: 100%;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--body-color);
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .navcontainer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            color: var(--text-color);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--main-color);
+        }
+
+        #search-input {
+            padding: 12px 18px;
+            font-size: 1.1em;
+            width: 300px;
+            border: 2px solid var(--main-color);
+            border-radius: 5px;
+            outline: none;
+            color: var(--body-color);
+            background-color: #ffffff;
+            transition: width 0.4s ease-in-out;
+        }
+
+        #search-input:focus {
+            width: 350px;
+        }
+
+        #search-form button {
+            padding: 12px 25px;
+            font-size: 1.1em;
+            background-color: var(--main-color);
+            color: var(--text-color);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        #search-form button:hover {
+            background-color: var(--hover-color);
+            transform: scale(1.05);
+        }
+
+        #movies-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 150px;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .movie {
+            background-color: var(--container-color);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            opacity: 0;
+            animation: fadeInMovie 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeInMovie {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .movie:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .movie img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .movie h3 {
+            color: var(--main-color);
+            margin: 10px 0;
+            font-size: 1.3em;
+        }
+
+        .movie p {
+            color: #ccc;
+            font-size: 0.9em;
+            padding: 0 10px 10px;
+        }
+
+        .movie .rating {
+            background-color: var(--main-color);
+            color: var(--text-color);
+            padding: 5px 10px;
+            border-radius: 50px;
+            font-size: 0.8em;
+            position: relative;
+            top: -20px;
+            right: -80px;
+            width: fit-content;
+            margin: 0 auto;
+        }
+
+        #search-form {
+            margin-bottom: 40px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        footer {
+            background-color: #343a52;
+            color: #f0f0f0;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 5px solid #6e7d95;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-links,
+        .social-media {
+            margin: 10px 0;
+        }
+
+        .footer-links a,
+        .social-media a {
+            color: #f0f0f0;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover,
+        .social-media a:hover {
+            color: var(--main-color);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Trending Movies...</h1>
+
+    <form id="search-form">
+        <input type="text" id="search-input" placeholder="Search for movies...">
+        <button type="submit">Search</button>
+    </form>
+
+    <div id="movies-container">
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy</a>
+            </div>
+            <div class="social-media">
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="Trending.js"></script>
+</body>
+
+</html>

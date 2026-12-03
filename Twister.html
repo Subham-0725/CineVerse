@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CineVerse</title>
+    </head>
+    <!--Box Icon-->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!--Font Style-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <body>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+            * {
+                font-family: "Poppins", sans-serif;
+                margin: 0;
+                padding: 0;
+                scroll-behavior: smooth;
+                box-sizing: border-box;
+                scroll-padding-top: 2rem;
+            }
+
+            :root {
+                --main-color: #ffb43a;
+                --hover-color: hsl(37, 94%, 57%);
+                --body-color: #1e1e2a;
+                --container-color: #2d2e37;
+                --text-color: #fcfeff;
+            }
+
+            a {
+                text-decoration: none;
+            }
+
+            li {
+                list-style: none;
+            }
+
+            img {
+                width: 100%;
+            }
+
+            body {
+                background: var(--body-color);
+                color: var(--text-color);
+            }
+
+            .container {
+                max-width: 1070px;
+                margin: auto;
+                width: 100%;
+            }
+
+            header {
+                
+                top: 0;
+                left: 0;
+                width: 100%;
+                background: var(--body-color);
+                z-index: 100;
+            }
+
+            .navcontainer {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px 0;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+                color: var(--text-color);
+                font-weight: 700;
+                text-transform: uppercase;
+                margin: 0 auto 0 0;
+            }
+
+            .logo span {
+                color: var(--main-color);
+            }
+
+            .user {
+                display: flex;
+            }
+
+            .user-img {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                object-fit: cover;
+                object-position: center;
+                margin-right: 1rem;
+            }
+
+
+            .navbar {
+                position: fixed;
+                top: 50%;
+                transform: translateY(-50%);
+                display: flex;
+                left: 18px;
+                flex-direction: column;
+                row-gap: 2.1rem;
+            }
+
+            .nav-link {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                color: #fcfeff;
+                font-size: 23px;
+            }
+
+            .nav-link:hover,
+            .nav-active {
+                color: var(--text-color);
+                transition: 0.3 all linear infinite;
+                transform: scale(1.1);
+            }
+
+            .nav-link.bx {
+                font-size: 1.6rem;
+            }
+
+            .nav-link-title {
+                font-size: 0.7rem;
+            }
+
+            #video {
+
+                margin-top: -10px;
+            }
+
+            .play-conatiner {
+                position: relative;
+                min-width: 540px;
+            }
+
+            .play-text h1 {
+                font-size: 1.5rem;
+                font-weight: 700;
+
+            }
+
+            .rating {
+                display: flex;
+                font-size: 1.1rem;
+                color: var(--main-color);
+            }
+
+            .tags {
+                display: flex;
+                align-items: center;
+                margin: 1rem 0;
+                column-gap: 8px;
+            }
+
+            .tags span {
+                background: var(--container-color);
+                padding: 0 4px;
+            }
+
+            .about-movie p {
+                
+                font-size: 0.938rem;
+                margin: 10px 0;
+            }
+
+            .cast-heading {
+                font-size: 1.2rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+                color: var(--main-color);
+            }
+
+            .cast {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 150px));
+                gap: 6rem;
+            }
+
+            .cast-img {
+                width: 180px;
+                height: 250px;
+                object-fit: cover;
+                object-position: center;
+                border-radius: 15px;
+            }
+
+            .download{
+                max-width: 800px;
+                width: 1005;
+                margin: auto;
+                display: grid;
+                justify-content: center;
+                margin-top: 2rem;
+            }
+
+            .download-title{
+                text-align: center;
+                font-size: 1.4rem;
+                font-weight: 500;
+                margin: 1.6rem 0;
+                color: var(--main-color);
+            }
+
+
+            .download-links{
+                display: grid;
+                grid-template-columns: repeat(3,1fr);
+                gap: 10px;
+                margin-bottom: 2rem;
+            }
+
+
+            .download-links a{
+                text-align: center;
+                background: var(--hover-color);
+                padding: 12px 24px;
+                color: var(--body-color);
+                letter-spacing: 1px;
+                font-weight: 500;
+            }
+
+            .download-links a:hover{
+                background: var(--hover-color);
+            }
+
+            /* Footer Section */
+            footer {
+                background-color: #343a52;
+                color: #f0f0f0;
+                text-align: center;
+                padding: 30px;
+                margin-top: 40px;
+                border-top: 5px solid #6e7d95;
+            }
+
+            .footer-content {
+                max-width: 800px;
+                margin: 0 auto;
+            }
+
+            .footer-links,
+            .social-media {
+                margin: 10px 0;
+            }
+
+            .footer-links a,
+            .social-media a {
+                color: #f0f0f0;
+                text-decoration: none;
+                margin: 0 15px;
+                transition: color 0.3s ease;
+            }
+
+            .footer-links a:hover,
+            .social-media a:hover {
+                color: #6e7d95;
+            }
+
+            /* Responsive Styles */
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 0;
+            }
+
+            .navcontainer {
+                flex-direction: column;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .navbar {
+                flex-direction: row;
+                justify-content: space-around;
+                position: static;
+                top: auto;
+                transform: none;
+            }
+
+            .play-text h1 {
+                font-size: 1.2rem;
+            }
+
+            .cast {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 1rem;
+            }
+
+            .about-movie p {
+                font-size: 0.85rem;
+            }
+
+            .cast-img {
+                width: 100%;
+                height: auto;
+            }
+
+            .download-links {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                flex-direction: column;
+                row-gap: 1.5rem;
+            }
+
+            .play-conatiner {
+                width: 100%;
+            }
+
+            .play-text h1 {
+                font-size: 1rem;
+            }
+
+            .tags {
+                font-size: 0.8rem;
+            }
+
+            .download-links {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+        </style>
+        <header>
+            <!-- Nav -->
+            <div class="navcontainer">
+                <a href="index.html" class="logo">
+                    Cine<span>Verse</span>
+                </a>
+
+                <!--User-->
+                <a href="Signup.html" class="user">
+                    <img src="user.jpg" alt="" class="user-img">
+                </a>
+                <!--Navbar-->
+                <div class="navbar">
+                    <a href="index.html" class="nav-link nav-active">
+                        <i class='bx bx-home'></i>
+                        <span class="nav-link-title">Home</span>
+                    </a>
+                    <a href="Trending.html" class="nav-link">
+                        <i class='bx bxs-hot'></i>
+                        <span class="nav-link-title">Trending</span>
+                    </a>
+                    <a href="explore.html" class="nav-link">
+                        <i class='bx bx-compass'></i>
+                        <span class="nav-link-title">Explore</span>
+                    </a>
+                   
+                    </a>
+                    <a href="favourite.html" class="nav-link">
+                        <i class='bx bx-heart'></i>
+                        <span class="nav-link-title">Favourite</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="play-conatiner container">
+            <video width="1200" height="800" controls id="video">
+                <source src="Desc Video/TWISTERS - Official Trailer.mp4" type="video/mp4">
+            </video>
+            <br>
+            <div class="play-text">
+                <h1><b>Twisters</b></h1>
+
+                <div class="rating">
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star'></i>
+                    <i class='bx bxs-star-half'></i>
+                </div>
+                <div class="tags">
+                    <span>Action</span>
+                    <span>Adventure</span>
+                    <span>4K</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-movie container">
+            <p>Twisters is a thrilling sequel to the 1996 blockbuster Twister, diving back into the world of extreme storm chasing. The film follows a new generation of storm chasers as they confront powerful and destructive tornadoes, pushing the limits of science and survival. With cutting-edge technology and breathtaking visual effects, Twisters promises to deliver heart-pounding action as the team battles nature’s fury while also dealing with personal challenges and relationships. As the storms grow increasingly unpredictable and dangerous, the film explores humanity’s enduring fascination with nature’s raw power. Expect intense storm sequences, edge-of-your-seat drama, and a nod to the original’s legacy of daring adventure in the face of disaster.</p>
+
+            <h2 class="cast-heading">Movie Cast</h2>
+            <div class="cast">
+                <div class="cast-box">
+                    <img src="Desc photo/Twisters 1.jpeg" alt="" class="cast-img">
+                    <span class="cast-title">Glen Powell</span>
+                </div>
+                <div class="cast-box">
+                    <img src="Desc photo/Twisters 2.jpeg" alt="" class="cast-img">
+                    <span class="cast-title">Daisy Edgar-Jones</span>
+                </div>
+                <div class="cast-box">
+                    <img src="Desc photo/Twisters 3.jpeg" alt="" class="cast-img">
+                    <span class="cast-title">Anthony Ramos</span>
+                </div>
+                <div class="cast-box">
+                    <img src="Desc photo/Twisters 4.jpeg" alt="" class="cast-img">
+                    <span class="cast-title">Kiernan Shipka</span>
+                </div>
+                <div class="cast-box">
+                    <img src="Desc photo/Twisters 5.jpeg" alt="" class="cast-img">
+                    <span class="cast-title">David Corenswet</span>
+                </div>
+                <div class="cast-box">
+                    <img src="Desc photo/Twisters 6.jpeg" alt="" class="cast-img">
+                    <span class="cast-title">Maura Tierney</span>
+                </div>
+                <div class="cast-box">
+                    <img src="Desc photo/Twisters 7.jpeg" alt="" class="cast-img">
+                    <span class="cast-title">Sasha Lane</span>
+                </div>
+                <div class="cast-box">
+                    <img src="Desc photo/Twisters 8.jpeg" alt="" class="cast-img">
+                    <span class="cast-title">Katy M. O'Brian</span>
+                </div>
+            </div>
+        </div>
+
+                <div class="download">
+                    <h2 class="download-title">Download Movie</h2>
+                    <div class="download-links">
+                         <a href="Desc Video/TWISTERS - Official Trailer.mp4" download>480p</a>
+                         <a href="Desc Video/TWISTERS - Official Trailer.mp4" download>720p</a>
+                         <a href="Desc Video/TWISTERS - Official Trailer.mp4" download>1080p</a>
+                        
+                         
+                    </div>
+
+                </div>
+        <footer>
+            <div class="footer-content">
+
+                <div class="footer-links">
+                    <a href="#">About Us</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <div class="social-media">
+                    <a href="#" target="_blank">Facebook</a>
+                    <a href="#" target="_blank">Twitter</a>
+                    <a href="#" target="_blank">Instagram</a>
+                </div>
+                <br>
+                <p>&copy; 2024 CineVerse. All rights reserved.</p>
+            </div>
+
+        </footer>
+
+    </body>
+
+    </html>
+</body>
+
+</html>
